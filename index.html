@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alperen Kalkan | CV</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            background: #f5f5f5;
+            color: #222;
+        }
+        .container { width: min(1100px, 92%); margin: 0 auto; }
+        
+        header { background: #fff; border-bottom: 1px solid #e6e6e6; padding: 20px 0; }
+        .tagline { color: #555; margin: 5px 0 0; }
+        nav { background: #111; padding: 10px 0; }
+        .nav-list { list-style: none; padding: 0; margin: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+        .nav-list a { color: #fff; text-decoration: none; font-size: 0.9rem; }
+        .nav-list a:hover { text-decoration: underline; }
+
+        .layout {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 2fr 1fr;
+            padding: 25px 0;
+        }
+        .card { background: #fff; border: 1px solid #e6e6e6; border-radius: 12px; padding: 20px; }
+        .sidebar { grid-row: span 2; }
+        
+        h2 { margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 8px; font-size: 1.3rem; }
+        .item { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #fafafa; }
+        .item:last-child { border: none; }
+        
+        footer { background: #fff; border-top: 1px solid #e6e6e6; padding: 15px 0; color: #666; font-size: 0.8rem; }
+
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 style="margin:0">Alperen Kalkan</h1>
+            <p class="tagline">Yazılım Mühendisi - CV</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#egitim">Eğitim</a></li>
+                <li><a href="#sertifika">Sertifikalar</a></li>
+                <li><a href="#deneyim">Deneyimler</a></li>
+                <li><a href="#beceri">Beceriler</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container layout">
+        <section class="card" id="egitim">
+            <h2>Eğitim Geçmişi</h2>
+            <div class="item">
+                <strong>Ankara Üniversitesi - Yazılım Mühendisliği</strong><br>
+                2022 - 2027 (Beklenen)
+            </div>
+            <div class="item">
+                <strong>Gölbaşı Anadolu Lisesi</strong><br>
+                2017 - 2021
+            </div>
+            <div class="item">
+                <strong>Gölbaşı TEK Ortaokulu</strong><br>
+                2013 - 2017
+            </div>
+        </section>
+
+        <aside class="sidebar card" id="sertifika">
+            <h2>Sertifikalar</h2>
+            <p><strong>HTML & CSS ile Web</strong> - ODTÜ Bilgeiş</p>
+            <p><strong>Robotik Kodlama Eğitmeni</strong> - İstanbul Üni.</p>
+            <p><strong>İçerik Yönetim Sistemleri</strong> - MEB</p>
+            <p><strong>Versiyon Kontrol (Git)</strong> - BTK Akademi</p>
+            <p><strong>Proje Yönetimi</strong> - BTK Akademi</p>
+        </aside>
+
+        <section class="card" id="deneyim">
+            <h2>Deneyimler</h2>
+            <div style="background: #fafafa; padding: 15px; border-radius: 8px; border: 1px dashed #ddd;">
+                <strong>Kısmi Zamanlı Öğrenci Asistan</strong><br>
+                Ankara Üniversitesi Kurumsal Veri Yönetimi Koordinatörlüğü
+            </div>
+        </section>
+
+        <section class="card" id="beceri">
+            <h2>Beceriler</h2>
+            <p>Web Programlama (HTML, CSS), İngilizce</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            YMH-354 Web Tasarımı ve Programlama Ödevi
+        </div>
+    </footer>
+
+</body>
+</html>
