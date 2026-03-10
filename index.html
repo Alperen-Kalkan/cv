@@ -5,108 +5,308 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Alperen Kalkan | CV</title>
     <style>
-        * { box-sizing: border-box; }
+        :root {
+            --bg: #eef6f5;
+            --surface: #ffffff;
+            --border: #e6e6e6;
+            --text: #222222;
+            --muted: #555555;
+            --accent: #2a9d8f;
+            --accent-light: #52b2a6;
+        }
+        * {
+            box-sizing: border-box;
+        }
         body {
             margin: 0;
             font-family: system-ui, sans-serif;
             line-height: 1.6;
-            background: #f5f5f5;
-            color: #222;
+            background: var(--bg);
+            color: var(--text);
         }
-        .container { width: min(1100px, 92%); margin: 0 auto; }
-        
-        header { background: #fff; border-bottom: 1px solid #e6e6e6; padding: 20px 0; }
-        .tagline { color: #555; margin: 5px 0 0; }
-        nav { background: #111; padding: 10px 0; }
-        .nav-list { list-style: none; padding: 0; margin: 0; display: flex; gap: 20px; flex-wrap: wrap; }
-        .nav-list a { color: #fff; text-decoration: none; font-size: 0.9rem; }
-        .nav-list a:hover { text-decoration: underline; }
-
+        .container {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+        .tagline {
+            color: #555;
+            margin: 5px 0 0;
+        }
+        nav {
+            background: var(--accent);
+            padding: 10px 0;
+        }
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-list a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 5px 8px;
+            border-radius: 4px;
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-list a:hover {
+            background: var(--accent-light);
+            text-decoration: none;
+            color: #fff;
+        }
+        .nav-list a:active {
+            transform: scale(0.97);
+        }
+        .nav-list a:focus {
+            outline: 2px solid #ffda79;
+            outline-offset: 2px;
+        }
         .layout {
             display: grid;
             gap: 20px;
             grid-template-columns: 2fr 1fr;
             padding: 25px 0;
         }
-        .card { background: #fff; border: 1px solid #e6e6e6; border-radius: 12px; padding: 20px; }
-        .sidebar { grid-row: span 2; }
-        
-        h2 { margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 8px; font-size: 1.3rem; }
-        .item { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #fafafa; }
-        .item:last-child { border: none; }
-        
-        footer { background: #fff; border-top: 1px solid #e6e6e6; padding: 15px 0; color: #666; font-size: 0.8rem; }
-
+        /* ensure normal cards stay in left column */
+        .layout > section.card {
+            grid-column: 1;
+        }
+        .card {
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+        .sidebar {
+            grid-column: 2;
+            grid-row: 1;
+            /* normal grid item, not sticky */
+            position: static;
+            top: auto;
+            align-self: start;
+        }
+        .sidebar p {
+            transition: background 0.2s;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        .sidebar p:hover {
+            background: rgba(82, 178, 166, 0.2);
+            color: #000;
+            cursor: default;
+        }
+        h2 {
+            margin-top: 0;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+        .item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #fafafa;
+            transition: background 0.2s;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .item:last-child {
+            border: none;
+        }
+        .item:hover {
+            background: rgba(82, 178, 166, 0.2);
+            /* lighter accent with transparency */
+        }
+        /* also style direct divs in deneyim section */
+        #deneyim>div {
+            transition: background 0.2s;
+        }
+        #deneyim>div:hover {
+            background: rgba(82, 178, 166, 0.2);
+        }
+        /* skills paragraph list */
+        #beceri p {
+            transition: background 0.2s;
+            border-radius: 4px;
+            padding: 4px;
+            margin: 4px 0;
+        }
+        #beceri p:hover {
+            background: rgba(82, 178, 166, 0.2);
+        }
+        /* about section */
+        #hakkinda {
+            margin-top: 20px;
+        }
+        #hakkinda p {
+            background: var(--surface);
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+        /* scroll-to-top button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: background 0.2s;
+        }
+        #scrollTopBtn:hover {
+            background: var(--accent-light);
+        }
+        footer {
+            background: #fff;
+            border-top: 1px solid #e6e6e6;
+            padding: 15px 0;
+            color: #666;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
         @media (max-width: 900px) {
-            .layout { grid-template-columns: 1fr; }
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                grid-column: auto;
+                grid-row: auto;
+                position: static;
+                top: auto;
+            }
         }
     </style>
 </head>
 <body>
-
     <header>
         <div class="container">
             <h1 style="margin:0">Alperen Kalkan</h1>
             <p class="tagline">Yazılım Mühendisi - CV</p>
         </div>
     </header>
-
     <nav>
         <div class="container">
             <ul class="nav-list">
-                <li><a href="#egitim">Eğitim</a></li>
-                <li><a href="#sertifika">Sertifikalar</a></li>
-                <li><a href="#deneyim">Deneyimler</a></li>
-                <li><a href="#beceri">Beceriler</a></li>
+                <li><a href="#hakkinda">🧑‍💻 Hakkımda</a></li>
+                <li><a href="#egitim">🎓 Eğitim</a></li>
+                <li><a href="#sertifika">📜 Sertifikalar</a></li>
+                <li><a href="#deneyim">💼 Deneyimler</a></li>
+                <li><a href="#beceri">⚙️ Beceriler</a></li>
             </ul>
         </div>
     </nav>
-
     <main class="container layout">
+        <section class="card" id="hakkinda">
+            <h2>🧑‍💻 Hakkımda</h2>
+            <p>Ben Alperen Kalkan, Ankara Üniversitesi Yazılım Mühendisliği
+                bölümünde okuyorum. Yazılım geliştirme, web tasarımı ve içerik
+                yönetimi konularında ilgileniyorum. İletişim için public gmail
+                ya da LinkedIn'i kullanabilirsiniz.</p>
+        </section>
         <section class="card" id="egitim">
-            <h2>Eğitim Geçmişi</h2>
+            <h2>🎓 Eğitim Geçmişi</h2>
             <div class="item">
-                <strong>Ankara Üniversitesi - Yazılım Mühendisliği</strong><br>
-                2022 - 2027 (Beklenen)
+                <strong>📘 Ankara Üniversitesi - Yazılım
+                    Mühendisliği</strong><br>
+                Eylül 2022 - Haziran 2027 (Beklenen)
             </div>
             <div class="item">
-                <strong>Gölbaşı Anadolu Lisesi</strong><br>
-                2017 - 2021
+                <strong>📗 Gölbaşı Anadolu Lisesi</strong><br>
+                Eylül 2017 - Haziran 2021
             </div>
             <div class="item">
-                <strong>Gölbaşı TEK Ortaokulu</strong><br>
-                2013 - 2017
+                <strong>📙 Gölbaşı TEK Ortaokulu</strong><br>
+                Eylül 2013 - Haziran 2017
             </div>
         </section>
-
         <aside class="sidebar card" id="sertifika">
-            <h2>Sertifikalar</h2>
+            <h2>📜 Sertifikalar</h2>
             <p><strong>HTML & CSS ile Web</strong> - ODTÜ Bilgeiş</p>
             <p><strong>Robotik Kodlama Eğitmeni</strong> - İstanbul Üni.</p>
             <p><strong>İçerik Yönetim Sistemleri</strong> - MEB</p>
             <p><strong>Versiyon Kontrol (Git)</strong> - BTK Akademi</p>
             <p><strong>Proje Yönetimi</strong> - BTK Akademi</p>
         </aside>
-
         <section class="card" id="deneyim">
-            <h2>Deneyimler</h2>
-            <div style="background: #fafafa; padding: 15px; border-radius: 8px; border: 1px dashed #ddd;">
-                <strong>Kısmi Zamanlı Öğrenci Asistan</strong><br>
+            <h2>💼 Deneyimler</h2>
+            <div
+                style="background: #fafafa; padding: 15px; border-radius: 8px; border: 1px dashed #ddd;">
+                <strong>👨‍🏫 Kısmi Zamanlı Öğrenci Asistan</strong><br>
                 Ankara Üniversitesi Kurumsal Veri Yönetimi Koordinatörlüğü
             </div>
+            <br>
+            <div
+                style="background: #fafafa; padding: 15px; border-radius: 8px; border: 1px dashed #ddd;">
+                <strong>🧑‍💻 Freelancer</strong><br>
+                Web Tasarımı, İçerik Yönetimi, Sosyal Medya Yönetimi
+            </div>
         </section>
-
         <section class="card" id="beceri">
-            <h2>Beceriler</h2>
-            <p>Web Programlama (HTML, CSS), İngilizce</p>
+            <h2>⚙️ Beceriler</h2>
+            <p>💻 HTML</p>
+            <p>🎨 CSS</p>
+            <p>📜 JavaScript</p>
+            <p>🌐 İngilizce</p>
         </section>
     </main>
-
     <footer>
         <div class="container">
             YMH-354 Web Tasarımı ve Programlama Ödevi
+            <a href="https://www.linkedin.com/in/alperen-k-2b2289203/">LinkedIn</a>
+            <a href="https://github.com/alperen-kalkan">Github</a>
+            <a href="mailto:alperenkk2580@gmail.com">Gmail</a>
         </div>
     </footer>
-
+    <button id="scrollTopBtn" aria-label="Sayfanın başına dön">↑</button>
+    <script>
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            const nearBottom = window.pageYOffset + window
+                .innerHeight >= document.body.offsetHeight - 100;
+            if (window.pageYOffset > 100 && !nearBottom) scrollBtn.style
+                .display = 'flex';
+            else scrollBtn.style.display = 'none';
+        });
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
 </body>
 </html>
